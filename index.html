@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>코딩의 세계로! | 기초 학습</title>
+    <!-- Tailwind CSS 로드 (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- AOS 애니메이션 라이브러리 CSS 로드 -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Inter 폰트 사용을 위한 Tailwind 설정 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 3s infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                },
+            },
+        };
+    </script>
+    <style>
+        /* 부드러운 스크롤 */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* 깜빡이는 커서 효과 */
+        .cursor-blink::after {
+            content: '|';
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        /* 카드 호버 시 부드러운 전환을 위한 기본 설정 */
+        .hover-card {
+            transition: all 0.3s ease-in-out;
+        }
+        .hover-card:hover {
+            transform: translateY(-10px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans antialiased overflow-x-hidden">
+
+    <!-- 헤더 및 네비게이션 -->
+    <header class="bg-white/90 backdrop-blur-sm shadow-sm sticky top-0 z-50 transition-all duration-300">
+        <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center transition-transform hover:scale-105 duration-300">
+                    <a href="#home" class="text-2xl font-bold text-blue-600 cursor-pointer flex items-center">
+                        <span class="animate-bounce-slow mr-2">🚀</span> 코딩의 세계로
+                    </a>
+                </div>
+                <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+                    <a href="#home" class="nav-link inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:border-blue-500 hover:text-blue-600 transition-colors duration-300">홈</a>
+                    <a href="#what-is-coding" class="nav-link inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:border-blue-500 hover:text-blue-600 transition-colors duration-300">코딩이란?</a>
+                    <a href="#languages" class="nav-link inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:border-blue-500 hover:text-blue-600 transition-colors duration-300">주요 언어</a>
+                    <a href="#first-step" class="nav-link inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:border-blue-500 hover:text-blue-600 transition-colors duration-300">첫걸음</a>
+                    <a href="#terms" class="nav-link inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:border-blue-500 hover:text-blue-600 transition-colors duration-300">주요 용어</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Hero 섹션 -->
+        <section id="home" class="py-24 sm:py-32 text-center scroll-mt-20 min-h-[80vh] flex flex-col justify-center items-center">
+            <h1 class="text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl md:text-6xl" data-aos="fade-down" data-aos-duration="1000">
+                <span class="block mb-2">코딩의 세계로 오신 것을</span>
+                <!-- 타이핑 효과가 들어갈 부분 -->
+                <span class="block text-blue-600 min-h-[1.2em]">
+                    <span id="typing-text"></span><span class="cursor-blink text-gray-400 ml-1"></span>
+                </span>
+            </h1>
+            <p class="mt-6 max-w-2xl mx-auto text-lg sm:text-xl text-gray-600" data-aos="fade-up" data-aos-delay="400">
+                컴퓨터와 대화하는 즐거운 첫걸음,<br>코딩의 기초를 쉽고 재미있게 배워보세요.
+            </p>
+            <div class="mt-10" data-aos="zoom-in" data-aos-delay="800">
+                <a href="#what-is-coding" class="group relative inline-flex items-center justify-center px-8 py-3 font-bold text-white transition-all duration-300 bg-blue-600 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 hover:shadow-lg hover:-translate-y-1">
+                    <span class="absolute w-full h-full rounded-lg opacity-0 bg-white/20 group-hover:animate-ping"></span>
+                    시작하기
+                </a>
+            </div>
+            <!-- 아래로 스크롤 유도 아이콘 -->
+            <div class="mt-20 animate-bounce text-gray-400" data-aos="fade-in" data-aos-delay="1200">
+                <svg class="w-6 h-6 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </div>
+        </section>
+
+        <!-- 1. 코딩이란 무엇인가요? -->
+        <section id="what-is-coding" class="py-20 bg-white rounded-3xl shadow-xl overflow-hidden scroll-mt-24 border border-gray-100" data-aos="fade-up">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-extrabold text-gray-900 text-center" data-aos="zoom-in">코딩이란 무엇인가요? 🤔</h2>
+                <div class="mt-6 text-lg text-gray-600 leading-relaxed space-y-4">
+                    <p data-aos="fade-right" data-aos-delay="200">
+                        <strong>코딩(Coding)</strong>은 '코드(Code)'를 작성하는 행위를 말합니다. 코드는 컴퓨터가 이해할 수 있는 언어, 즉 <strong>프로그래밍 언어</strong>로 작성된 명령서입니다.
+                    </p>
+                    <p data-aos="fade-left" data-aos-delay="400">
+                        맛있는 요리를 만들기 위해 '레시피'가 필요한 것처럼, 컴퓨터가 멋진 웹사이트를 보여주거나, 게임을 실행하거나, 데이터를 분석하게 하려면 '코드'라는 레시피가 필요합니다.
+                    </p>
+                </div>
+
+                <h3 class="mt-16 text-2xl font-bold text-gray-900 text-center" data-aos="fade-up">왜 코딩을 배워야 할까요?</h3>
+                <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- 혜택 카드들: Hover 효과 추가 -->
+                    <div class="hover-card bg-gradient-to-br from-blue-50 to-white p-6 rounded-2xl border border-blue-100 shadow-sm hover:shadow-md" data-aos="flip-up" data-aos-delay="0">
+                        <div class="text-4xl mb-4">🧩</div>
+                        <h4 class="text-lg font-bold text-blue-700">문제 해결 능력 향상</h4>
+                        <p class="mt-2 text-gray-700">복잡한 문제를 논리적인 순서로 해결하며 생각하는 힘을 기릅니다.</p>
+                    </div>
+                    <div class="hover-card bg-gradient-to-br from-green-50 to-white p-6 rounded-2xl border border-green-100 shadow-sm hover:shadow-md" data-aos="flip-up" data-aos-delay="200">
+                        <div class="text-4xl mb-4">💡</div>
+                        <h4 class="text-lg font-bold text-green-700">아이디어 실현</h4>
+                        <p class="mt-2 text-gray-700">상상만 하던 나만의 앱과 웹사이트를 직접 현실로 만듭니다.</p>
+                    </div>
+                    <div class="hover-card bg-gradient-to-br from-indigo-50 to-white p-6 rounded-2xl border border-indigo-100 shadow-sm hover:shadow-md" data-aos="flip-up" data-aos-delay="400">
+                        <div class="text-4xl mb-4">🚀</div>
+                        <h4 class="text-lg font-bold text-indigo-700">미래의 경쟁력</h4>
+                        <p class="mt-2 text-gray-700">IT 분야를 넘어 모든 분야에서 필수적인 핵심 역량이 됩니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 주요 프로그래밍 언어 -->
+        <section id="languages" class="py-20 mt-16 scroll-mt-20">
+            <h2 class="text-3xl font-extrabold text-gray-900 text-center" data-aos="fade-down">주요 프로그래밍 언어 🌍</h2>
+            <p class="mt-4 text-lg text-gray-600 text-center max-w-2xl mx-auto" data-aos="fade-in" data-aos-delay="200">
+                초보자에게 가장 인기 있는 언어들을 만나보세요.
+            </p>
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Language Cards with stronger hover effects -->
+                <!-- Python -->
+                <div class="hover-card bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col border-t-4 border-yellow-400" data-aos="fade-up" data-aos-delay="0">
+                    <div class="p-8 flex-grow">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-2xl font-bold text-gray-900">Python 🐍</h3>
+                        </div>
+                        <p class="text-gray-600">
+                            문법이 간결하고 읽기 쉬워 입문용으로 최고입니다. AI, 데이터 분석의 핵심 언어입니다.
+                        </p>
+                    </div>
+                    <div class="px-8 pb-6 flex flex-wrap gap-2">
+                        <span class="bg-yellow-100 text-yellow-800 text-xs font-bold px-3 py-1.5 rounded-full">#입문추천</span>
+                        <span class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1.5 rounded-full">#인공지능</span>
+                    </div>
+                </div>
+
+                <!-- JavaScript -->
+                <div class="hover-card bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col border-t-4 border-yellow-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="p-8 flex-grow">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-2xl font-bold text-gray-900">JavaScript ⚡</h3>
+                        </div>
+                        <p class="text-gray-600">
+                            웹사이트를 살아 움직이게 만듭니다. 인터넷 세상의 거의 모든 곳에서 사용됩니다.
+                        </p>
+                    </div>
+                    <div class="px-8 pb-6 flex flex-wrap gap-2">
+                        <span class="bg-yellow-300/50 text-yellow-900 text-xs font-bold px-3 py-1.5 rounded-full">#웹필수</span>
+                        <span class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1.5 rounded-full">#동적효과</span>
+                    </div>
+                </div>
+
+                <!-- HTML / CSS -->
+                <div class="hover-card bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col border-t-4 border-orange-500" data-aos="fade-up" data-aos-delay="400">
+                    <div class="p-8 flex-grow">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-2xl font-bold text-gray-900">HTML / CSS 🎨</h3>
+                        </div>
+                        <p class="text-gray-600">
+                            웹의 뼈대(HTML)와 예쁜 옷(CSS)입니다. 눈에 보이는 웹 페이지를 만드는 기본입니다.
+                        </p>
+                    </div>
+                    <div class="px-8 pb-6 flex flex-wrap gap-2">
+                        <span class="bg-orange-100 text-orange-800 text-xs font-bold px-3 py-1.5 rounded-full">#구조</span>
+                        <span class="bg-purple-100 text-purple-800 text-xs font-bold px-3 py-1.5 rounded-full">#디자인</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 나의 첫 코딩: Hello, World! -->
+        <section id="first-step" class="py-20 mt-16 bg-gradient-to-br from-gray-900 to-gray-800 rounded-3xl shadow-2xl overflow-hidden scroll-mt-24 text-white" data-aos="zoom-in-up">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <span class="inline-block py-1 px-3 rounded-full bg-blue-500/20 text-blue-300 text-sm font-semibold mb-4 mx-auto w-full text-center">실습해보기</span>
+                <h2 class="text-3xl font-extrabold text-center">나의 첫 코딩: "Hello, World!" 👋</h2>
+                <p class="mt-4 text-lg text-gray-300 text-center">
+                    전 세계 프로그래머들의 첫 인사말을 직접 경험해보세요.
+                </p>
+
+                <div class="mt-10 max-w-2xl mx-auto">
+                    <!-- 인터랙티브 컨트롤 패널 -->
+                    <div class="bg-gray-800/50 p-4 rounded-t-xl border-b border-gray-700 backdrop-blur-sm flex items-center justify-between">
+                        <div class="flex space-x-2">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                        </div>
+                        <div>
+                             <label for="lang-selector" class="sr-only">언어 선택</label>
+                            <select id="lang-selector" name="language" class="bg-gray-700 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5 cursor-pointer hover:bg-gray-600 transition">
+                                <option value="javascript">JavaScript (Node.js)</option>
+                                <option value="python">Python 3</option>
+                                <option value="html">HTML 5</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 코드 터미널 -->
+                    <div class="bg-black rounded-b-xl overflow-hidden shadow-2xl font-mono text-left relative group">
+                        <!-- 실행 버튼 효과 (장식용) -->
+                         <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <span class="flex h-3 w-3">
+                              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                              <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                            </span>
+                        </div>
+
+                        <div class="p-6 min-h-[150px]">
+                            <div class="flex items-center text-gray-500 mb-2 text-sm">
+                                <span class="mr-2">$</span>
+                                <span id="code-title" class="text-blue-400">node main.js</span>
+                            </div>
+                            <pre class="text-green-400 text-lg whitespace-pre-wrap flex"><code id="code-display">console.log("Hello, World!");</code><span class="cursor-blink text-green-400 ml-1"></span></pre>
+                        </div>
+                    </div>
+                    <p class="text-center text-gray-500 text-sm mt-4 animate-pulse-slow">
+                        👆 언어를 변경하면 실행 명령어가 바뀝니다.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 꼭 알아야 할 용어 -->
+        <section id="terms" class="py-20 mt-16 scroll-mt-20">
+            <h2 class="text-3xl font-extrabold text-gray-900 text-center" data-aos="fade-down">필수 용어 사전 📚</h2>
+            <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 용어 카드: Hover 시 색상 반전 및 강조 효과 -->
+                <div class="group bg-white p-8 rounded-2xl shadow-md hover:bg-blue-600 hover:shadow-2xl transition-all duration-300 cursor-default" data-aos="fade-up" data-aos-delay="0">
+                    <h3 class="text-xl font-bold text-gray-900 group-hover:text-white transition-colors">변수 (Variable) 📦</h3>
+                    <p class="mt-3 text-gray-600 group-hover:text-blue-100 transition-colors">
+                        데이터를 담는 '이름표 붙은 상자'입니다. 내용물은 언제든 바뀔 수 있어요.
+                    </p>
+                </div>
+                <div class="group bg-white p-8 rounded-2xl shadow-md hover:bg-green-600 hover:shadow-2xl transition-all duration-300 cursor-default" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="text-xl font-bold text-gray-900 group-hover:text-white transition-colors">함수 (Function) 🔧</h3>
+                    <p class="mt-3 text-gray-600 group-hover:text-green-100 transition-colors">
+                        특정 작업을 수행하는 '마법 주문'입니다. 필요할 때마다 주문을 외워(호출하여) 사용합니다.
+                    </p>
+                </div>
+                 <div class="group bg-white p-8 rounded-2xl shadow-md hover:bg-purple-600 hover:shadow-2xl transition-all duration-300 cursor-default" data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="text-xl font-bold text-gray-900 group-hover:text-white transition-colors">알고리즘 (Algorithm) 🗺️</h3>
+                    <p class="mt-3 text-gray-600 group-hover:text-purple-100 transition-colors">
+                        문제 해결을 위한 '보물 지도'입니다. 효율적인 길을 찾을수록 더 빠르게 도착합니다.
+                    </p>
+                </div>
+                 <div class="group bg-white p-8 rounded-2xl shadow-md hover:bg-indigo-600 hover:shadow-2xl transition-all duration-300 cursor-default" data-aos="fade-up" data-aos-delay="300">
+                    <h3 class="text-xl font-bold text-gray-900 group-hover:text-white transition-colors">라이브러리 (Library) 🧰</h3>
+                    <p class="mt-3 text-gray-600 group-hover:text-indigo-100 transition-colors">
+                        다른 개발자들이 만들어 둔 유용한 '도구 모음'입니다. 바퀴를 다시 발명할 필요가 없죠.
+                    </p>
+                </div>
+                 <div class="group bg-white p-8 rounded-2xl shadow-md hover:bg-pink-600 hover:shadow-2xl transition-all duration-300 cursor-default" data-aos="fade-up" data-aos-delay="400">
+                    <h3 class="text-xl font-bold text-gray-900 group-hover:text-white transition-colors">프레임워크 (Framework) 🏗️</h3>
+                    <p class="mt-3 text-gray-600 group-hover:text-pink-100 transition-colors">
+                        건물을 짓기 위한 '기본 골조'입니다. 튼튼한 뼈대 위에서 나만의 집을 완성합니다.
+                    </p>
+                </div>
+                 <div class="group bg-white p-8 rounded-2xl shadow-md hover:bg-yellow-500 hover:shadow-2xl transition-all duration-300 cursor-default" data-aos="fade-up" data-aos-delay="500">
+                    <h3 class="text-xl font-bold text-gray-900 group-hover:text-white transition-colors">API 🤝</h3>
+                    <p class="mt-3 text-gray-600 group-hover:text-yellow-50 transition-colors">
+                        프로그램끼리 대화하는 '약속'입니다. 날씨 앱이 기상청 서버에게 "오늘 날씨 어때?"라고 묻는 방법입니다.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="bg-gray-900 mt-32 text-gray-400 py-12 text-center">
+        <div data-aos="fade-in">
+             <p class="mb-4 text-2xl">🚀</p>
+            <p>&copy; 2025 코딩의 세계로. Shiny Tr Copyright.</p>
+            <p class="text-sm mt-2 opacity-50">Made with enthusiasm for future developers.</p>
+        </div>
+    </footer>
+
+    <!-- AOS 애니메이션 라이브러리 JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // AOS 초기화
+        AOS.init({
+            duration: 800,  // 애니메이션 지속 시간 (ms)
+            once: true,     // 한 번만 실행 여부
+            offset: 100,    // 트리거 시작 위치 오프셋
+            easing: 'ease-out-cubic',
+        });
+
+        // 타이핑 효과 스크립트
+        const typingTextElement = document.getElementById('typing-text');
+        const textToType = "환영합니다!";
+        let charIndex = 0;
+
+        function type() {
+            if (charIndex < textToType.length) {
+                typingTextElement.textContent += textToType.charAt(charIndex);
+                charIndex++;
+                setTimeout(type, 150); // 타이핑 속도 조절
+            }
+        }
+        // 페이지 로드 0.5초 후 타이핑 시작
+        setTimeout(type, 500);
+
+        // 코드 변경 스크립트
+        document.addEventListener('DOMContentLoaded', () => {
+            const langSelector = document.getElementById('lang-selector');
+            const codeDisplay = document.getElementById('code-display');
+            const codeTitle = document.getElementById('code-title');
+
+            const codeSnippets = {
+                javascript: {
+                    title: 'node main.js',
+                    code: 'console.log("Hello, World!");'
+                },
+                python: {
+                    title: 'python3 main.py',
+                    code: 'print("Hello, World!")'
+                },
+                html: {
+                    title: '초간단 브라우저 보기',
+                    code: '<h1>Hello, World!</h1>'
+                }
+            };
+
+            function updateCode() {
+                const selected = codeSnippets[langSelector.value];
+                if (selected) {
+                    // 코드 변경 시 약간의 페이드 효과를 위해 투명도 조절
+                    codeDisplay.style.opacity = '0';
+                    setTimeout(() => {
+                        codeDisplay.textContent = selected.code;
+                        codeTitle.textContent = selected.title;
+                        codeDisplay.style.opacity = '1';
+                    }, 200);
+                }
+            }
+
+            if (langSelector && codeDisplay && codeTitle) {
+                langSelector.addEventListener('change', updateCode);
+                // codeDisplay에 transition 추가
+                codeDisplay.style.transition = 'opacity 0.2s ease-in-out';
+                updateCode();
+            }
+        });
+    </script>
+</body>
+</html>
